@@ -1,0 +1,129 @@
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&family=Orbitron:wght@400;500;700;900&family=Share+Tech+Mono&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Cyberpunk Palette - Neon Green & Electric Blue */
+  --background: 240 20% 5%;
+  --foreground: 160 100% 75%; /* Neon Green text */
+  
+  --card: 240 20% 8%;
+  --card-foreground: 160 100% 75%;
+  
+  --popover: 240 20% 8%;
+  --popover-foreground: 160 100% 75%;
+  
+  --primary: 160 100% 50%; /* Neon Green */
+  --primary-foreground: 240 30% 10%;
+  
+  --secondary: 200 100% 50%; /* Cyan/Electric Blue */
+  --secondary-foreground: 240 30% 10%;
+  
+  --muted: 240 20% 15%;
+  --muted-foreground: 160 60% 45%;
+  
+  --accent: 300 100% 50%; /* Magenta/Pink accent */
+  --accent-foreground: 240 30% 10%;
+  
+  --destructive: 0 100% 60%;
+  --destructive-foreground: 0 0% 100%;
+
+  --border: 160 100% 25%;
+  --input: 240 20% 15%;
+  --ring: 160 100% 50%;
+  
+  --radius: 2px; /* Angular corners */
+
+  /* Custom fonts */
+  --font-mono: 'Fira Code', monospace;
+  --font-display: 'Orbitron', sans-serif;
+  --font-body: 'Share Tech Mono', monospace;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-primary selection:text-black;
+    font-family: var(--font-body);
+    background-image: 
+      linear-gradient(rgba(0, 255, 136, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 255, 136, 0.03) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    @apply tracking-wider uppercase text-primary drop-shadow-[0_0_8px_rgba(0,255,136,0.5)];
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0d0d12; 
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #00ff88; 
+    border-radius: 0;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #00cc6a; 
+  }
+}
+
+@layer components {
+  .cyber-card {
+    @apply bg-card border border-border relative overflow-hidden;
+    box-shadow: 0 0 15px rgba(0, 255, 136, 0.05);
+  }
+  
+  .cyber-card::before {
+    content: '';
+    @apply absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-primary to-transparent opacity-50;
+  }
+
+  .cyber-button {
+    @apply px-6 py-3 font-display uppercase tracking-widest text-sm
+           bg-black border border-primary text-primary
+           hover:bg-primary hover:text-black
+           transition-all duration-200
+           disabled:opacity-50 disabled:cursor-not-allowed
+           relative overflow-hidden;
+    box-shadow: 0 0 10px rgba(0, 255, 136, 0.2);
+  }
+
+  .cyber-button::after {
+    content: '';
+    @apply absolute inset-0 bg-white opacity-0 transition-opacity duration-100;
+  }
+  .cyber-button:active::after {
+    @apply opacity-20;
+  }
+
+  .cyber-input {
+    @apply bg-black/50 border border-primary/30 text-primary placeholder:text-primary/30
+           focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none
+           px-4 py-2 font-mono transition-all;
+  }
+
+  .neon-text {
+    text-shadow: 0 0 5px currentColor;
+  }
+  
+  .crt-overlay {
+    background: linear-gradient(
+      rgba(18, 16, 16, 0) 50%, 
+      rgba(0, 0, 0, 0.25) 50%
+    ), linear-gradient(
+      90deg, 
+      rgba(255, 0, 0, 0.06), 
+      rgba(0, 255, 0, 0.02), 
+      rgba(0, 0, 255, 0.06)
+    );
+    background-size: 100% 2px, 3px 100%;
+    pointer-events: none;
+  }
+}
